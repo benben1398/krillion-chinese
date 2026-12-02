@@ -1,0 +1,36 @@
+pipeline:
+  id: pipeline_benben1398_krillion_chinese_build_6f94
+  name: pipeline_benben1398_krillion_chinese_build_6f94
+  stages:
+    - name: Build and Validate
+      id: build_and_validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Install Dependencies
+          id: install_deps
+          run:
+            shell: bash
+            script: |-
+              node --version
+              npm --version
+              npm install
+        - name: Syntax Check
+          id: syntax_check
+          run:
+            shell: bash
+            script: |-
+              export CI=true
+              echo "Checking JavaScript syntax..."
+              node --check server.js
+              node --check update-server.js
+              node --check update-server-v2.js
+              echo "Syntax check passed"
+  tags:
+    onboarding: "true"
